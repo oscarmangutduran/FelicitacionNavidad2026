@@ -1,15 +1,25 @@
 import { useEffect, useRef, useState } from 'react'
 import Snowfall from './components/Snowfall'
 import Envelope from './components/Envelope'
-import VideoReveal from './components/VideoReveal'
-import YouTubePlayer from './components/YouTubePlayer'
+import VideoInvitation from './components/VideoInvitation'
 import './App.css'
+
+const DEFAULT_MESSAGE =
+  'Desde Oscar Mangut Dev os deseamos felices fiestas y un próspero año 2027. Que este año se cumplan todos vuestros deseos.'
+
+function getInitialData() {
+  const params = new URLSearchParams(window.location.search)
+  return {
+    recipient: params.get('para') ?? '',
+    sender: params.get('de') ?? 'Oscar Mangut Dev',
+    message: params.get('mensaje') || DEFAULT_MESSAGE,
+  }
+}
 
 export default function App() {
   const [stage, setStage] = useState('closed') // 'closed' | 'opening' | 'open'
-  const [soundEnabled, setSoundEnabled] = useState(true)
+  const [cardData] = useState(getInitialData)
   const timerRef = useRef(null)
-  const ytRef = useRef(null)
 
   useEffect(() => {
     return () => {
@@ -19,7 +29,6 @@ export default function App() {
 
   const handleOpen = () => {
     if (stage !== 'closed') return
-    ytRef.current?.play()
     setStage('opening')
     timerRef.current = setTimeout(() => {
       setStage('open')
@@ -28,33 +37,24 @@ export default function App() {
 
   const handleCloseEnvelope = () => {
     if (timerRef.current) clearTimeout(timerRef.current)
-    ytRef.current?.pauseAndReset()
     setStage('closed')
   }
 
   return (
     <main className="page-shell">
       <Snowfall />
-      <YouTubePlayer ref={ytRef} muted={!soundEnabled} />
 
-      {/* Minimal top sound toggle */}
-      <header className="top-bar">
-        <button
-          type="button"
-          className="icon-pill"
-          onClick={() => setSoundEnabled((prev) => !prev)}
-          aria-label={soundEnabled ? 'Silenciar sonido' : 'Activar sonido'}
-        >
-          {soundEnabled ? '♪ Sonido' : '✕ Silencio'}
-        </button>
-      </header>
-
-      {/* Main stage: Closed envelope -> opens into the uploaded video */}
+      {/* Main stage: Closed envelope -> opens into the video */}
       <section className="invitation-stage" aria-label="Felicitación navideña interactiva">
         {stage !== 'open' ? (
           <Envelope stage={stage} onOpen={handleOpen} />
         ) : (
-          <VideoReveal onCloseEnvelope={handleCloseEnvelope} />
+          <VideoInvitation
+            recipient={cardData.recipient}
+            sender={cardData.sender}
+            message={cardData.message}
+            onCloseEnvelope={handleCloseEnvelope}
+          />
         )}
       </section>
     </main>

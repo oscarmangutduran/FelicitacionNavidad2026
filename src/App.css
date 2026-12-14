@@ -114,11 +114,18 @@
 .envelope__back {
   position: absolute;
   inset: 0;
-  background: linear-gradient(160deg, var(--env-mid) 0%, var(--env-dark) 100%);
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.015) 0 1px,
+      transparent 1px 4px
+    ),
+    linear-gradient(160deg, var(--env-mid) 0%, var(--env-dark) 100%);
   border-radius: 8px;
   box-shadow:
-    0 24px 55px rgba(0, 0, 0, 0.55),
-    0 0 0 1px rgba(212, 175, 90, 0.25);
+    0 28px 65px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(212, 175, 90, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
   overflow: hidden;
   z-index: 1;
 }
@@ -227,17 +234,22 @@
   left: 50%;
   bottom: 18px;
   transform: translateX(-50%);
-  padding: 5px 14px;
-  border: 1px solid rgba(212, 175, 90, 0.42);
-  background: rgba(11, 28, 21, 0.45);
+  padding: 6px 16px;
+  border: 1px solid rgba(243, 220, 156, 0.52);
+  background: linear-gradient(135deg, rgba(11, 28, 21, 0.72), rgba(24, 52, 39, 0.68));
   border-radius: 3px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
 }
 
 .envelope__address-plate span {
   display: block;
   font-size: 0.58rem;
-  letter-spacing: 0.22em;
-  color: var(--gold-light);
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  background: linear-gradient(90deg, #e7ca7e, #fff4cc, #d4af5a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
   white-space: nowrap;
 }
 
